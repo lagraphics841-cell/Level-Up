@@ -971,4 +971,20 @@ for(const ev of ['pointermove','pointerdown'])addEventListener(ev,e=>{const r=do
 home();
 </script>
 
+<input id="q" placeholder="Type a question" size="40">
+<button onclick="send()">Send</button>
+<p id="answer"></p>
+
+<script>
+  async function send() {
+    const text = document.getElementById("q").value;
+    document.getElementById("answer").textContent = "Thinking...";
+    const res = await fetch("/.netlify/functions/call-api", {
+      method: "POST",
+      body: JSON.stringify({ message: text }),
+    });
+    const data = await res.json();
+    document.getElementById("answer").textContent = data.reply;
+  }
+</script>
 </body></html>
